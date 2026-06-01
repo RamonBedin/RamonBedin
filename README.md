@@ -56,11 +56,13 @@ Solo-built · Active development · MIT
 ```ts
 const ramon = {
   shipsGames:     ["Unity", "Unreal (learning)", "Casino gaming platforms"],
+  simulates:      ["Deterministic physics", "Seeded RNG", "Record / replay runs"],
   buildsTools:    ["VSIX extensions", "Roslyn analyzers", "Editor tooling", "Avalonia UIs", "MCP servers"],
   fixesPipelines: ["Unity batchmode on Linux", "NUnit XML parsing", "Cloudflare Tunnel + nginx"],
   talksToMetal:   ["RS-232 over .NET 10", "IPC via Unix Domain Socket", "CRC16 + MWC PRNG"],
   architects:     ["Multi-process systems", "IPC contracts over JSON schema", "Config-driven products"],
   auditsDelivery: ["DORA metrics", "Velocity dashboards", "SCM + Jira ingestion"],
+  reviewsCode:    ["Structured PR reviews", "Severity-tiered feedback", "AI-assisted review pipelines"],
   obsessions:     ["Every layer of the stack", "Quality gates", "Internal tooling that scales teams"]
 };
 ```
@@ -113,11 +115,12 @@ const ramon = {
 | Area | What I built |
 |------|--------------|
 | 🎰 **Gameplay Systems** | Generic state machines, combat (DOT, debuffs), economy (currency, RTP, bet validation), skill framework (21 skills × 5 levels), zero-allocation typed event bus (Subscribe<T>/Publish<T>, no GC), persistence with dirty tracking, object pooling |
+| 🎲 **Deterministic Simulation** | Record / replay for physics-driven outcomes — seeded RNG, zero wall-clock or frame-rate coupling, so a recorded run replays bit-for-bit. Built for reproducibility, testing, and audit trails |
 | 🧪 **Testing Infrastructure** | Built test infra from scratch — assemblies, custom helpers, CI/CD categorization, **10+ modules covered**, **200+ tests** on a hardware integration daemon |
 | 🔍 **Roslyn Analyzers** | **20 diagnostic rules** with automatic code fixes enforcing studio-wide conventions (naming, structure, docs, formatting) |
+| 🔬 **Automated Code Review** | AI-assisted review workspace over SCM diffs + Jira — applies a living standards library, emits structured PR comments (blocker / question / nit) with exact code citations, then re-verifies resolution on the next push |
 | 🧰 **Unity Editor Tools** | Asset validator (20+ rules), cross-repo importer with SHA256 manifests, local stash tool (UI Toolkit), inline blame VSIX for Visual Studio (**99+ tests**) |
 | 🔌 **Hardware Integration** | .NET 10 daemon speaking RS-232 (CRC16, MWC PRNG encryption), IPC via Unix Domain Socket + NDJSON, ported from a C++ engine without docs |
-| 🧱 **Systems Architecture** | Designed a multi-process platform — presentation, business logic, and hardware I/O as independently deployable processes. Crash isolation, independent deploys, JSON-schema IPC contracts instead of shared binaries |
 | 🖼️ **Native Desktop UI** | Avalonia (.NET) kiosk app — fullscreen, touch-first, GPU-rendered via Skia. One C# stack from the UI down to the hardware layer |
 | 🧩 **Config-Driven Products** | One codebase, many deployments — per-client behavior driven by validated JSON profiles instead of per-client branches |
 | 🔁 **Abstraction Patterns** | Pluggable persistence provider — hardware-backed in prod, local-file in dev/QA, same interface. The whole stack runs on a laptop with no hardware attached |
@@ -164,7 +167,6 @@ flowchart TB
 
 - **Contracts over shared binaries** — a documented JSON schema between processes, not a shared DLL you have to lock-step deploy.
 - **Runs without hardware** — a provider abstraction swaps the device-backed store for a local file in dev/QA, so the whole stack runs on a laptop.
-- **Config-driven** — one codebase, many deployments; behavior comes from validated JSON profiles, not per-client branches.
 
 ---
 
@@ -176,7 +178,6 @@ flowchart TB
 <img height="170" src="https://github-readme-streak-stats.herokuapp.com/?user=RamonBedin&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
 
 <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=RamonBedin&layout=compact&theme=tokyonight&hide_border=true&langs_count=8&hide=jupyter%20notebook&card_width=445" alt="Top Languages" />
-<img height="170" src="https://github-profile-trophy.vercel.app/?username=RamonBedin&theme=tokyonight&no-frame=true&no-bg=true&column=4&row=2&margin-w=10" alt="Trophies" />
 
 </div>
 
@@ -195,7 +196,6 @@ flowchart TB
 ## 🎯 Currently
 
 - 🕹️ Shipping casino gaming platforms with **Unity 6 + .NET 10 + Avalonia**
-- 🧱 Architecting multi-process platforms — isolated UI / service / hardware layers over socket IPC
 - 🤖 Maintaining **MCP Game Deck** — Unity ↔ Claude AI bridge, ~268 tools and counting
 - ⚙️ Shipping with AI coding agents in the loop — specced, guard-railed, every diff reviewed
 - 🔧 Writing internal tools that accelerate entire teams (analyzers, validators, CI gates)
@@ -211,11 +211,25 @@ flowchart TB
 A few opinions I hold strongly:
 
 - **Tooling beats discipline.** A Roslyn analyzer enforcing the rule is worth more than ten code-review comments asking for the same fix.
+- **Codify the standard once.** Naming, event patterns, test rules, the recurring-mistakes checklist — written down, version-controlled, and loaded into every review so the bar doesn't drift from one dev to the next.
 - **Design docs before code.** Status, Problem, Proposal, Scope, Risks, Open Questions. Then a spec. Then tasks.
 - **Internal tooling has the best ROI you'll ever ship.** One Editor tool that saves 5 minutes × 10 devs × every day = days back per week.
+- **APIs should be hard to misuse.** `event` over public delegates, `IReadOnlyList` over exposed arrays, `decimal` over `float` where precision gets audited, guard clauses over silent nulls. The type system is your first reviewer.
 - **Read the actual source.** When the SDK does something weird, the answer lives in `.d.ts` files, not in stack overflow.
 - **Isolate what can crash.** UI, business logic, and hardware I/O each get their own process. One dying shouldn't blind the other two.
 - **AI writes, I architect and review.** Agents are great at the diff. The spec, the guardrails, and the "is this actually correct" are still the job.
+
+---
+
+## 💬 How I Review
+
+Three severities, calibrated so a real blocker never hides behind a style nit:
+
+- **Request** — must fix. A bug, a broken contract, or a convention the whole codebase leans on.
+- **Question** — intent unclear. Might be a bug, might be deliberate — the author calls it.
+- **Comment** — a nit. Take it or leave it.
+
+Every comment cites the exact line, and there's no praise-padding — if the code's good, it just ships. Same bar whether the diff came from a teammate or an AI agent.
 
 ---
 
