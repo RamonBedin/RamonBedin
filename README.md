@@ -2,7 +2,7 @@
 
 # Hey, I'm Ramon Bedin 👋
 
-<img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&size=22&duration=2800&pause=600&color=A78BFA&center=true&vCenter=true&width=620&lines=Unity+Game+Developer;Tool+Builder+%26+Roslyn+Tinkerer;Casino+Gaming+%2B+Hardware+Protocols;From+RS-232+frames+to+systemd+units" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&size=22&duration=2800&pause=600&color=A78BFA&center=true&vCenter=true&width=620&lines=Unity+Game+Developer;Tool+Builder+%26+Roslyn+Tinkerer;Casino+Gaming+%2B+Hardware+Protocols;From+RS-232+frames+to+systemd+units;Building+a+horde-survival+roguelike" alt="Typing SVG" />
 
 **Game Developer · Systems Engineer · DevOps**
 
@@ -57,6 +57,8 @@ Solo-built · Active development · MIT
 const ramon = {
   shipsGames:     ["Unity", "Unreal (learning)", "Casino gaming platforms"],
   simulates:      ["Deterministic physics", "Seeded RNG", "Record / replay runs"],
+  gameFeel:       ["i-frames", "knockback + decay", "hitstop", "screen shake"],
+  dataDrivesIt:   ["28 enemy animators from per-prefab clip maps", "New Input System rebinding + device hot-swap"],
   buildsTools:    ["VSIX extensions", "Roslyn analyzers", "Editor tooling", "Avalonia UIs", "MCP servers"],
   fixesPipelines: ["Unity batchmode on Linux", "NUnit XML parsing", "Cloudflare Tunnel + nginx"],
   talksToMetal:   ["RS-232 over .NET 10", "IPC via Unix Domain Socket", "CRC16 + MWC PRNG"],
@@ -115,17 +117,20 @@ const ramon = {
 | Area | What I built |
 |------|--------------|
 | 🎰 **Gameplay Systems** | Generic state machines, combat (DOT, debuffs), economy (currency, RTP, bet validation), skill framework (21 skills × 5 levels), zero-allocation typed event bus (Subscribe<T>/Publish<T>, no GC), persistence with dirty tracking, object pooling |
+| 🦖 **Enemy AI Framework** | Data-driven behavior archetypes — pursuit, stop-and-fire ranged, kiting ranged, telegraphed windup attackers — all sharing one configurable state machine. New behavior = an enum + stats, not new control flow |
+| 👹 **Encounter Framework** | Shared boss base handling the cross-cutting work — arena bounds, camera lock, HP-bar binding, music override, HP-threshold phase transitions — with a dedicated state machine per fight for its unique pattern |
+| ✨ **Game Feel** | The snappy layer — i-frames on dodge, velocity-based knockback with decay, hitstop on heavy hits, hit flash, screen shake. The gap between "functional" and "feels good" |
 | 🎲 **Deterministic Simulation** | Record / replay for physics-driven outcomes — seeded RNG, zero wall-clock or frame-rate coupling, so a recorded run replays bit-for-bit. Built for reproducibility, testing, and audit trails |
-| 🧪 **Testing Infrastructure** | Built test infra from scratch — assemblies, custom helpers, CI/CD categorization, **10+ modules covered**, **200+ tests** on a hardware integration daemon |
-| 🔍 **Roslyn Analyzers** | **20 diagnostic rules** with automatic code fixes enforcing studio-wide conventions (naming, structure, docs, formatting) |
+| 🧪 **Testing Infrastructure** | Built test infra from scratch — assemblies, custom helpers, CI/CD categorization, broad module coverage on a hardware integration daemon |
+| 🔍 **Roslyn Analyzers** | A suite of diagnostic rules with automatic code fixes enforcing studio-wide conventions (naming, structure, docs, formatting) |
 | 🔬 **Automated Code Review** | AI-assisted review workspace over SCM diffs + Jira — applies a living standards library, emits structured PR comments (blocker / question / nit) with exact code citations, then re-verifies resolution on the next push |
-| 🧰 **Unity Editor Tools** | Asset validator (20+ rules), cross-repo importer with SHA256 manifests, local stash tool (UI Toolkit), inline blame VSIX for Visual Studio (**99+ tests**) |
+| 🧰 **Unity Editor Tools** | Rule-based asset validator, cross-repo importer with SHA256 manifests, local stash tool (UI Toolkit), inline blame VSIX for Visual Studio |
 | 🔌 **Hardware Integration** | .NET 10 daemon speaking RS-232 (CRC16, MWC PRNG encryption), IPC via Unix Domain Socket + NDJSON, ported from a C++ engine without docs |
 | 🖼️ **Native Desktop UI** | Avalonia (.NET) kiosk app — fullscreen, touch-first, GPU-rendered via Skia. One C# stack from the UI down to the hardware layer |
 | 🧩 **Config-Driven Products** | One codebase, many deployments — per-client behavior driven by validated JSON profiles instead of per-client branches |
 | 🔁 **Abstraction Patterns** | Pluggable persistence provider — hardware-backed in prod, local-file in dev/QA, same interface. The whole stack runs on a laptop with no hardware attached |
 | 🚀 **CI/CD Pipeline** | Unity batchmode on Linux, webhooks on code reviews, NUnit XML parsing, status state machine blocking merges on failure |
-| 📈 **Engineering Metrics** | Velocity & DORA audit tool ingesting SCM + Jira → multi-sheet XLSX dashboard, **28 metrics** across 6 groups (Velocity, Review, Churn, Issues, Engagement, Delivery) |
+| 📈 **Engineering Metrics** | Velocity & DORA audit tool ingesting SCM + Jira → multi-sheet XLSX dashboard, metrics across six groups (Velocity, Review, Churn, Issues, Engagement, Delivery) |
 | 🌉 **Jira Integration** | Full Jira-Unity bridge — Python/Flask backend + React frontend (Atlassian Forge) with activity panel, branch wizard, CI status |
 | 🖥️ **Server Admin** | Bare-metal Ubuntu 24, systemd services, Cloudflare Tunnel, nginx, automated deployment |
 | 🤖 **AI Tooling** ([repo](https://github.com/RamonBedin/mcp-game-deck)) | MCP Game Deck — Unity Editor ↔ Claude AI, **~268 MCP tools** across **41 domains**, C# server + TS proxy + Tauri/React app |
@@ -181,21 +186,12 @@ flowchart TB
 
 </div>
 
-<div align="center">
-
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RamonBedin/RamonBedin/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RamonBedin/RamonBedin/output/github-contribution-grid-snake.svg" />
-    <img alt="Contribution snake animation" src="https://raw.githubusercontent.com/RamonBedin/RamonBedin/output/github-contribution-grid-snake.svg" />
-  </picture>
-
-</div>
-
 ---
 
 ## 🎯 Currently
 
 - 🕹️ Shipping casino gaming platforms with **Unity 6 + .NET 10 + Avalonia**
+- 🦖 Solo-building a Unity horde-survival roguelike — milestone-driven (M1–M10), fully data-driven systems, a 21-ability kit and a 28-enemy roster, headed to Steam
 - 🤖 Maintaining **MCP Game Deck** — Unity ↔ Claude AI bridge, ~268 tools and counting
 - ⚙️ Shipping with AI coding agents in the loop — specced, guard-railed, every diff reviewed
 - 🔧 Writing internal tools that accelerate entire teams (analyzers, validators, CI gates)
@@ -213,6 +209,7 @@ A few opinions I hold strongly:
 - **Tooling beats discipline.** A Roslyn analyzer enforcing the rule is worth more than ten code-review comments asking for the same fix.
 - **Codify the standard once.** Naming, event patterns, test rules, the recurring-mistakes checklist — written down, version-controlled, and loaded into every review so the bar doesn't drift from one dev to the next.
 - **Design docs before code.** Status, Problem, Proposal, Scope, Risks, Open Questions. Then a spec. Then tasks.
+- **Validate one, then scale.** Get a single enemy fully working — pursuit, contact damage, pooling, death VFX — before stamping out the other twenty. A broken pattern copied 28 times is 28 bugs.
 - **Internal tooling has the best ROI you'll ever ship.** One Editor tool that saves 5 minutes × 10 devs × every day = days back per week.
 - **APIs should be hard to misuse.** `event` over public delegates, `IReadOnlyList` over exposed arrays, `decimal` over `float` where precision gets audited, guard clauses over silent nulls. The type system is your first reviewer.
 - **Read the actual source.** When the SDK does something weird, the answer lives in `.d.ts` files, not in stack overflow.
