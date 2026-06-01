@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="460" viewBox="0 0 1140 460" fill="none" role="img" aria-label="Architecture — isolated, independently deployable processes over a documented contract, with a pluggable persistence provider">
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c0c14"/>
+      <stop offset="60%" stop-color="#100e18"/>
+      <stop offset="100%" stop-color="#15131f"/>
+    </linearGradient>
+    <linearGradient id="node" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f1b2e"/>
+      <stop offset="100%" stop-color="#171320"/>
+    </linearGradient>
+    <linearGradient id="prov" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#231d36"/>
+      <stop offset="100%" stop-color="#181426"/>
+    </linearGradient>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#9d7cd8" stop-opacity="0"/>
+      <stop offset="50%"  stop-color="#bb9af7" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#7aa2f7" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="45"/>
+    </filter>
+
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#9d7cd8" fill-opacity="0.07"/>
+    </pattern>
+
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#bb9af7"/>
+    </marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7aa2f7"/>
+    </marker>
+  </defs>
+
+  <!-- Panel -->
+  <rect x="8" y="8" width="1124" height="444" rx="18" fill="url(#panel)" stroke="#bb9af7" stroke-opacity="0.22"/>
+  <rect x="8" y="8" width="1124" height="444" rx="18" fill="url(#dots)"/>
+
+  <!-- ambient orbs -->
+  <g opacity="0.4" filter="url(#soft)">
+    <circle cx="230" cy="120" r="60" fill="#9d7cd8">
+      <animateTransform attributeName="transform" type="translate" values="0 0; 30 20; 0 0" dur="12s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="950" cy="340" r="70" fill="#7aa2f7">
+      <animateTransform attributeName="transform" type="translate" values="0 0; -30 -20; 0 0" dur="14s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- ============ isolated processes container ============ -->
+  <rect x="40" y="70" width="380" height="348" rx="14" fill="#0c0c14" fill-opacity="0.55" stroke="#bb9af7" stroke-opacity="0.55" stroke-dasharray="2 6" stroke-width="1.5"/>
+  <text x="60" y="98" font-family="'JetBrains Mono','Consolas',monospace" font-size="13" font-weight="600" fill="#7dcfff" letter-spacing="0.5">isolated processes</text>
+  <text x="60" y="116" font-family="'JetBrains Mono','Consolas',monospace" font-size="11" fill="#565f89" letter-spacing="0.5">independently deployable</text>
+
+  <!-- node: Presentation -->
+  <g>
+    <rect x="80" y="132" width="300" height="64" rx="11" fill="url(#node)" stroke="#7dcfff" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="80" y="132" width="6" height="64" rx="3" fill="#7dcfff" filter="url(#glow)"/>
+    <text x="104" y="160" font-family="'JetBrains Mono','Consolas',monospace" font-size="18" font-weight="700" fill="#c0caf5">Presentation</text>
+    <text x="104" y="181" font-family="'JetBrains Mono','Consolas',monospace" font-size="12.5" fill="#7dcfff" fill-opacity="0.85">rendering only</text>
+  </g>
+
+  <!-- node: Logic Service -->
+  <g>
+    <rect x="80" y="224" width="300" height="64" rx="11" fill="url(#node)" stroke="#bb9af7" stroke-opacity="0.8" stroke-width="1.5"/>
+    <rect x="80" y="224" width="6" height="64" rx="3" fill="#bb9af7" filter="url(#glow)"/>
+    <text x="104" y="252" font-family="'JetBrains Mono','Consolas',monospace" font-size="18" font-weight="700" fill="#c0caf5">Logic Service</text>
+    <text x="104" y="273" font-family="'JetBrains Mono','Consolas',monospace" font-size="12.5" fill="#bb9af7" fill-opacity="0.9">UI + business rules</text>
+  </g>
+
+  <!-- node: Device Daemon -->
+  <g>
+    <rect x="80" y="316" width="300" height="64" rx="11" fill="url(#node)" stroke="#9d7cd8" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="80" y="316" width="6" height="64" rx="3" fill="#9d7cd8" filter="url(#glow)"/>
+    <text x="104" y="344" font-family="'JetBrains Mono','Consolas',monospace" font-size="18" font-weight="700" fill="#c0caf5">Device Daemon</text>
+    <text x="104" y="365" font-family="'JetBrains Mono','Consolas',monospace" font-size="12.5" fill="#9d7cd8" fill-opacity="0.9">I/O only</text>
+  </g>
+
+  <!-- bidirectional links inside container -->
+  <line x1="230" y1="198" x2="230" y2="222" stroke="#bb9af7" stroke-opacity="0.85" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <line x1="230" y1="290" x2="230" y2="314" stroke="#9d7cd8" stroke-opacity="0.85" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+
+  <!-- flowing dots on internal links -->
+  <circle r="3" fill="#c4b5fd" filter="url(#glow)">
+    <animateMotion path="M230 200 L230 220" dur="1.8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3" fill="#c4b5fd" filter="url(#glow)">
+    <animateMotion path="M230 312 L230 292" dur="1.8s" begin="0.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="0.4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- ============ persistence provider ============ -->
+  <!-- contract line from Logic Service to provider -->
+  <line x1="380" y1="256" x2="524" y2="256" stroke="#7aa2f7" stroke-opacity="0.8" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ahb)"/>
+  <circle r="3" fill="#7dcfff" filter="url(#glow)">
+    <animateMotion path="M382 256 L520 256" dur="2.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- provider hexagon -->
+  <polygon points="528,256 566,222 654,222 692,256 654,290 566,290"
+           fill="url(#prov)" stroke="#7aa2f7" stroke-width="1.8" stroke-opacity="0.9"/>
+  <text x="610" y="252" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="14.5" font-weight="700" fill="#c0caf5">Persistence</text>
+  <text x="610" y="271" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="12.5" fill="#7aa2f7">Provider</text>
+
+  <!-- branch lines to stores -->
+  <path d="M680 232 C 770 200, 800 168, 858 156" fill="none" stroke="#bb9af7" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+  <path d="M680 280 C 770 312, 800 332, 858 344" fill="none" stroke="#565f89" stroke-opacity="0.9" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ahb)"/>
+
+  <!-- branch labels -->
+  <g font-family="'JetBrains Mono','Consolas',monospace" font-size="12" font-weight="700">
+    <rect x="742" y="178" width="46" height="20" rx="5" fill="#1a1726" stroke="#bb9af7" stroke-opacity="0.6"/>
+    <text x="765" y="192" text-anchor="middle" fill="#bb9af7">prod</text>
+    <rect x="742" y="298" width="78" height="20" rx="5" fill="#1a1726" stroke="#565f89" stroke-opacity="0.8"/>
+    <text x="781" y="312" text-anchor="middle" fill="#a9b1d6">dev / QA</text>
+  </g>
+
+  <!-- flowing dots to stores -->
+  <circle r="2.8" fill="#c4b5fd" filter="url(#glow)">
+    <animateMotion path="M680 232 C 770 200, 800 168, 856 156" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="2.8" fill="#7dcfff" filter="url(#glow)">
+    <animateMotion path="M680 280 C 770 312, 800 332, 856 344" dur="2.6s" begin="0.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" dur="2.6s" begin="0.6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- ============ stores (database cylinders) ============ -->
+  <!-- device-backed store -->
+  <g>
+    <path d="M858 120 v60 a90 14 0 0 0 180 0 v-60" fill="url(#node)" stroke="#bb9af7" stroke-opacity="0.55" stroke-width="1.5"/>
+    <ellipse cx="948" cy="120" rx="90" ry="14" fill="#231d36" stroke="#bb9af7" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text x="948" y="162" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="13.5" font-weight="700" fill="#c0caf5">device-backed</text>
+    <text x="948" y="180" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="12" fill="#bb9af7" fill-opacity="0.85">store</text>
+  </g>
+
+  <!-- local file store -->
+  <g>
+    <path d="M858 308 v60 a90 14 0 0 0 180 0 v-60" fill="url(#node)" stroke="#565f89" stroke-opacity="0.7" stroke-width="1.5"/>
+    <ellipse cx="948" cy="308" rx="90" ry="14" fill="#171320" stroke="#565f89" stroke-opacity="0.9" stroke-width="1.5"/>
+    <text x="948" y="350" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="13.5" font-weight="700" fill="#c0caf5">local file</text>
+    <text x="948" y="368" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="12" fill="#a9b1d6" fill-opacity="0.85">store</text>
+  </g>
+
+  <!-- caption -->
+  <text x="60" y="438" font-family="'JetBrains Mono','Consolas',monospace" font-size="11.5" fill="#414868" letter-spacing="0.5">&#8212; one layer crashing can&#8217;t take the others down &#183; each ships on its own cadence</text>
+</svg>

@@ -88,31 +88,7 @@ Solo-built · Active development · MIT
 
 The pattern I keep reaching for: split a product into **isolated, independently deployable processes** that talk over a documented contract — so one layer crashing can't take the others down, and each ships on its own cadence.
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'monospace'}}}%%
-flowchart TB
-    subgraph procs["isolated processes · independently deployable"]
-        direction TB
-        R["🎮 Presentation<br/>rendering only"]
-        S["🧱 Logic Service<br/>UI + business rules"]
-        D["🔌 Device Daemon<br/>I/O only"]
-    end
-
-    R <--> S
-    S <--> D
-
-    S -.-> PP{{"Persistence Provider"}}
-    PP -.->|prod| PROD[("device-backed store")]
-    PP -.->|dev / QA| LOCAL[("local file store")]
-
-    classDef proc fill:#1a1726,stroke:#bb9af7,stroke-width:2px,color:#c0caf5;
-    classDef store fill:#14121d,stroke:#565f89,color:#a9b1d6;
-    classDef prov fill:#1f1b2e,stroke:#7aa2f7,color:#c0caf5;
-    class R,S,D proc;
-    class PROD,LOCAL store;
-    class PP prov;
-    style procs fill:#0c0c14,stroke:#bb9af7,color:#c0caf5;
-```
+<img src="./assets/architecture.svg" width="100%" alt="Architecture — isolated, independently deployable processes over a documented contract, with a pluggable persistence provider" />
 
 - **Contracts over shared binaries** — a documented JSON schema between processes, not a shared DLL you have to lock-step deploy.
 - **Runs without hardware** — a provider abstraction swaps the device-backed store for a local file in dev/QA, so the whole stack runs on a laptop.
