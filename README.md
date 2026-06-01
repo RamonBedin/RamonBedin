@@ -80,7 +80,7 @@ Solo-built · Active development · MIT
 | 🎲 **Deterministic Simulation** | Record / replay for physics-driven outcomes — seeded RNG, no wall-clock or frame-rate coupling, so a recorded run replays bit-for-bit. Built for reproducibility, testing, and audit trails |
 | 🔧 **Dev Tooling & Quality** | A suite of Roslyn analyzers with automatic code fixes · Unity Editor tools (rule-based asset validator, cross-repo importer with SHA256 manifests, inline-blame VSIX) · test infra from scratch with CI categorization |
 | 🔬 **Automated Code Review** | AI-assisted review workspace over SCM diffs + Jira — applies a living standards library, emits structured PR comments (blocker / question / nit) with exact citations, then re-verifies on the next push |
-| 🔌 **Systems & Hardware** | Multi-process architectures over documented JSON contracts · serial-protocol (RS-232) integration daemon ported from an undocumented C++ engine · IPC over Unix Domain Sockets · pluggable persistence (device-backed in prod, local-file in dev) |
+| 🔌 **Systems & Hardware** | Multi-process architectures over documented JSON contracts · serial-protocol (RS-232) integration daemon ported from an undocumented C++ engine · IPC over Unix Domain Sockets · crash-safe persistence (atomic, compressed, integrity-checked — survives hard power loss) over a pluggable device-backed / local-file provider |
 | 🚀 **DevOps & Metrics** | Unity batchmode CI on Linux, NUnit XML parsing, merge-blocking status gates · bare-metal Ubuntu + systemd + nginx + Cloudflare Tunnel · DORA & velocity dashboards from SCM + Jira · full Jira ↔ Unity bridge (Flask + React/Forge) |
 
 <!-- ============================ ARCHITECTURE ============================ -->
@@ -117,15 +117,6 @@ flowchart TB
 - **Contracts over shared binaries** — a documented JSON schema between processes, not a shared DLL you have to lock-step deploy.
 - **Runs without hardware** — a provider abstraction swaps the device-backed store for a local file in dev/QA, so the whole stack runs on a laptop.
 
-<!-- ============================ BY THE NUMBERS ============================ -->
-<img src="./assets/sections/numbers.svg" width="100%" alt="By the Numbers" />
-
-<div align="center">
-
-<img src="./assets/numbers-panel.svg" width="100%" alt="268 MCP tools · 41 tool domains · 21 abilities · 28 enemy types · 10 milestones" />
-
-</div>
-
 <!-- ============================ CURRENTLY ============================ -->
 <img src="./assets/sections/currently.svg" width="100%" alt="Currently" />
 
@@ -145,6 +136,7 @@ flowchart TB
 - **Validate one, then scale.** Get a single enemy fully working before stamping out twenty. A broken pattern copied 28 times is 28 bugs.
 - **APIs should be hard to misuse.** `event` over public delegates, `IReadOnlyList` over exposed arrays, guard clauses over silent nulls. The type system is your first reviewer.
 - **Isolate what can crash.** UI, business logic, and device I/O each get their own process. One dying shouldn't blind the other two.
+- **Trust real hardware, not mocks.** When the contract is a physical device, a fake just buys false confidence — unit-test the protocol, integration-test the full stack on the real board.
 - **AI writes, I architect and review.** Agents are great at the diff. The spec, the guardrails, and the "is this actually correct" are still the job.
 
 **On reviews:** three severities — **Request** (must fix), **Question** (intent unclear, author calls it), **Comment** (a nit). Every comment cites the exact line, no praise-padding. Same bar whether the diff came from a teammate or an AI agent.
