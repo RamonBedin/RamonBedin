@@ -56,20 +56,14 @@ Solo-built · Active development · MIT
 ```ts
 const ramon = {
   shipsGames:     ["Unity", "Unreal (learning)", "Casino gaming platforms"],
-  buildsTools:    ["VSIX extensions", "Roslyn analyzers", "Editor tooling", "MCP servers"],
+  buildsTools:    ["VSIX extensions", "Roslyn analyzers", "Editor tooling", "Avalonia UIs", "MCP servers"],
   fixesPipelines: ["Unity batchmode on Linux", "NUnit XML parsing", "Cloudflare Tunnel + nginx"],
   talksToMetal:   ["RS-232 over .NET 10", "IPC via Unix Domain Socket", "CRC16 + MWC PRNG"],
+  architects:     ["Multi-process systems", "IPC contracts over JSON schema", "Config-driven products"],
   auditsDelivery: ["DORA metrics", "Velocity dashboards", "SCM + Jira ingestion"],
   obsessions:     ["Every layer of the stack", "Quality gates", "Internal tooling that scales teams"]
 };
 ```
-
-- **Gameplay Systems** — Generic state machines, combat (DOT, debuffs), economy (currency, RTP, bet validation), skill frameworks (21 skills × 5 levels), persistence with dirty tracking, object pooling.
-- **Internal Tooling** — Unity Editor tools, VSIX extensions, Roslyn analyzers (20 diagnostic rules + autofixes), asset validators, cross-repo importers with SHA256 manifests.
-- **DevOps & CI/CD** — Automated testing pipelines, Linux server admin (bare-metal Ubuntu 24, systemd), deployment automation, Cloudflare Tunnel + nginx.
-- **Engineering Metrics** — Velocity & DORA audit tooling that ingests SCM + Jira data and exports multi-sheet XLSX dashboards (28 metrics across 6 groups).
-- **Hardware Integration** — Serial protocols (RS-232), IPC over Unix Domain Socket + NDJSON, ported a C++ engine to .NET 10 *without documentation*.
-- **Full-Stack Integrations** — Jira-Unity bridge with Python/Flask backend + React frontend (Atlassian Forge).
 
 ---
 
@@ -91,6 +85,7 @@ const ramon = {
 ![Unity](https://img.shields.io/badge/Unity-000000?style=for-the-badge&logo=unity&logoColor=white)
 ![Unreal Engine](https://img.shields.io/badge/Unreal-0E1128?style=for-the-badge&logo=unrealengine&logoColor=white)
 ![.NET](https://img.shields.io/badge/.NET_10-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![Avalonia](https://img.shields.io/badge/Avalonia-8B44AC?style=for-the-badge&logo=avaloniaui&logoColor=white)
 ![Tauri](https://img.shields.io/badge/Tauri-24C8DB?style=for-the-badge&logo=tauri&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
@@ -117,16 +112,59 @@ const ramon = {
 
 | Area | What I built |
 |------|--------------|
-| 🎰 **Gameplay Systems** | Generic state machines, combat (DOT, debuffs), economy (currency, RTP, bet validation), skill framework (21 skills × 5 levels), persistence with dirty tracking, object pooling |
+| 🎰 **Gameplay Systems** | Generic state machines, combat (DOT, debuffs), economy (currency, RTP, bet validation), skill framework (21 skills × 5 levels), zero-allocation typed event bus (Subscribe<T>/Publish<T>, no GC), persistence with dirty tracking, object pooling |
 | 🧪 **Testing Infrastructure** | Built test infra from scratch — assemblies, custom helpers, CI/CD categorization, **10+ modules covered**, **200+ tests** on a hardware integration daemon |
 | 🔍 **Roslyn Analyzers** | **20 diagnostic rules** with automatic code fixes enforcing studio-wide conventions (naming, structure, docs, formatting) |
 | 🧰 **Unity Editor Tools** | Asset validator (20+ rules), cross-repo importer with SHA256 manifests, local stash tool (UI Toolkit), inline blame VSIX for Visual Studio (**99+ tests**) |
 | 🔌 **Hardware Integration** | .NET 10 daemon speaking RS-232 (CRC16, MWC PRNG encryption), IPC via Unix Domain Socket + NDJSON, ported from a C++ engine without docs |
+| 🧱 **Systems Architecture** | Designed a multi-process platform — presentation, business logic, and hardware I/O as independently deployable processes. Crash isolation, independent deploys, JSON-schema IPC contracts instead of shared binaries |
+| 🖼️ **Native Desktop UI** | Avalonia (.NET) kiosk app — fullscreen, touch-first, GPU-rendered via Skia. One C# stack from the UI down to the hardware layer |
+| 🧩 **Config-Driven Products** | One codebase, many deployments — per-client behavior driven by validated JSON profiles instead of per-client branches |
+| 🔁 **Abstraction Patterns** | Pluggable persistence provider — hardware-backed in prod, local-file in dev/QA, same interface. The whole stack runs on a laptop with no hardware attached |
 | 🚀 **CI/CD Pipeline** | Unity batchmode on Linux, webhooks on code reviews, NUnit XML parsing, status state machine blocking merges on failure |
 | 📈 **Engineering Metrics** | Velocity & DORA audit tool ingesting SCM + Jira → multi-sheet XLSX dashboard, **28 metrics** across 6 groups (Velocity, Review, Churn, Issues, Engagement, Delivery) |
 | 🌉 **Jira Integration** | Full Jira-Unity bridge — Python/Flask backend + React frontend (Atlassian Forge) with activity panel, branch wizard, CI status |
 | 🖥️ **Server Admin** | Bare-metal Ubuntu 24, systemd services, Cloudflare Tunnel, nginx, automated deployment |
 | 🤖 **AI Tooling** ([repo](https://github.com/RamonBedin/mcp-game-deck)) | MCP Game Deck — Unity Editor ↔ Claude AI, **~268 MCP tools** across **41 domains**, C# server + TS proxy + Tauri/React app |
+
+---
+
+## 🧱 Systems I Design
+
+The pattern I keep reaching for: split a product into **isolated, independently deployable processes** that talk over a documented contract — so one layer crashing can't take the others down, and each ships on its own cadence.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'monospace'}}}%%
+flowchart TB
+    subgraph procs["3 isolated processes · independently deployable"]
+        direction TB
+        R["🎮 Game Renderer<br/>presentation only"]
+        S["🧱 Platform Service<br/>UI + business logic"]
+        D["🔌 Hardware Daemon<br/>device I/O only"]
+    end
+
+    R <--> S
+    S <--> D
+    D --> HW(["⚙️ Hardware · RS-232"])
+
+    S -.-> PP{{"Persistence Provider"}}
+    PP -.->|prod| PROD[("device-backed store")]
+    PP -.->|dev / QA| LOCAL[("local file store")]
+
+    classDef proc fill:#1a1b26,stroke:#A78BFA,stroke-width:2px,color:#c0caf5;
+    classDef store fill:#16161e,stroke:#565f89,color:#a9b1d6;
+    classDef prov fill:#1f2335,stroke:#7aa2f7,color:#c0caf5;
+    classDef hw fill:#24283b,stroke:#f59e0b,color:#e0af68;
+    class R,S,D proc;
+    class PROD,LOCAL store;
+    class PP prov;
+    class HW hw;
+    style procs fill:#0d0e14,stroke:#A78BFA,color:#c0caf5;
+```
+
+- **Contracts over shared binaries** — a documented JSON schema between processes, not a shared DLL you have to lock-step deploy.
+- **Runs without hardware** — a provider abstraction swaps the device-backed store for a local file in dev/QA, so the whole stack runs on a laptop.
+- **Config-driven** — one codebase, many deployments; behavior comes from validated JSON profiles, not per-client branches.
 
 ---
 
@@ -156,8 +194,10 @@ const ramon = {
 
 ## 🎯 Currently
 
-- 🕹️ Shipping casino gaming platforms with **Unity 6 + .NET 10**
+- 🕹️ Shipping casino gaming platforms with **Unity 6 + .NET 10 + Avalonia**
+- 🧱 Architecting multi-process platforms — isolated UI / service / hardware layers over socket IPC
 - 🤖 Maintaining **MCP Game Deck** — Unity ↔ Claude AI bridge, ~268 tools and counting
+- ⚙️ Shipping with AI coding agents in the loop — specced, guard-railed, every diff reviewed
 - 🔧 Writing internal tools that accelerate entire teams (analyzers, validators, CI gates)
 - 📈 Building engineering-metrics tooling — velocity & DORA dashboards from SCM + Jira
 - 🌱 Going deeper on **Unreal Engine** and multiplayer architectures
@@ -174,6 +214,8 @@ A few opinions I hold strongly:
 - **Design docs before code.** Status, Problem, Proposal, Scope, Risks, Open Questions. Then a spec. Then tasks.
 - **Internal tooling has the best ROI you'll ever ship.** One Editor tool that saves 5 minutes × 10 devs × every day = days back per week.
 - **Read the actual source.** When the SDK does something weird, the answer lives in `.d.ts` files, not in stack overflow.
+- **Isolate what can crash.** UI, business logic, and hardware I/O each get their own process. One dying shouldn't blind the other two.
+- **AI writes, I architect and review.** Agents are great at the diff. The spec, the guardrails, and the "is this actually correct" are still the job.
 
 ---
 
